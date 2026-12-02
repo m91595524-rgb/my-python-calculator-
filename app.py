@@ -1,28 +1,35 @@
-def add(a,b):
-   return a+b
-def subtract(a,b):
-   return a-b
-def multiply(a,b):
-   return a*b
-def divide(a,b):
-   if b == 0:
-     return "cannot divide by zero"
-   return a/b
-print("==== python calculator ====")
-num1 = float(input("Enter first number:"))
-num2 = float(input("Enter second number:"))
-print("1. Addition")
-print("2. Subtraction")
-print("3. Multiplication")
-print("4. Division") 
-choice = input("choice operation (1-4):")
-if choice == "1":
-   print("Result", add(num1,num2))
-elif choice =="2":
- print("Result", subtract(num1,num2))
-elif choice == "3":
-   print("Result",multiply(num1,num2))
-elif choice == "4":
-   print("Result", divide(num1,num2))
-else:
-   print("invalid choice")
+
+import streamlit as st
+
+st.set_page_config(page_title="My Calculator")
+
+st.title("🧮 My Python Calculator")
+st.write("Welcome to my first Python project!")
+
+num1 = st.number_input("Enter first number")
+num2 = st.number_input("Enter second number")
+
+choice = st.selectbox(
+    "Choose operation",
+    ["Addition", "Subtraction", "Multiplication", "Division"]
+)
+
+if st.button("Calculate"):
+
+    if choice == "Addition":
+        result = num1 + num2
+
+    elif choice == "Subtraction":
+        result = num1 - num2
+
+    elif choice == "Multiplication":
+        result = num1 * num2
+
+    elif choice == "Division":
+        if num2 == 0:
+            st.error("Cannot divide by zero!")
+            st.stop()
+        result = num1 / num2
+
+    st.success(f"Result: {result}")
+
